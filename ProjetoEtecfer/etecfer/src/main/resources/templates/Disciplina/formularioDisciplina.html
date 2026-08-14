@@ -24,6 +24,24 @@
       <input type="text" th:field="*{cargahDisciplina}"/>
       <br/>
 
+      <label for="idCurso">Curso:</label>
+        <select th:field="*{curso}">
+          <option value="" disabled selected>Selecione um Curso</option>
+          <option th:each="curso: ${cursos}"
+          th:text="${curso.nomeCurso}"
+          th:value="${curso.idCurso}"></option>
+        </select>
+        <br>
+
+        <label for="idProfessor">Professor:</label>
+        <select th:field="*{professor}">
+          <option value="" disabled selected>Selecione um Professor</option>
+          <option th:each="professor: ${professors}"
+          th:text="${professor.nomeProfessor}"
+          th:value="${professor.idProfessor}"></option>
+        </select>
+        <br>
+
      <input type="submit" value="salvar"/>
     </form>
 </body>
